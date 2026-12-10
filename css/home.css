@@ -1,1 +1,73 @@
-/* Homepage styles. */
+/* Homepage sections. */
+.hero {
+  overflow: hidden;
+  padding-block: clamp(4.5rem, 10vw, 8rem);
+  background:
+    radial-gradient(ellipse at 85% 20%, rgb(91 137 255 / 18%), transparent 34rem),
+    linear-gradient(120deg, #f3f7ff, #fff 70%);
+}
+
+.hero__content {
+  max-width: 72rem;
+}
+
+.hero .eyebrow {
+  margin-bottom: var(--space-2);
+}
+
+.hero h1 {
+  max-width: 12ch;
+  margin-bottom: var(--space-2);
+}
+
+.hero__description {
+  max-width: 39rem;
+  margin-bottom: var(--space-3);
+  color: var(--color-muted);
+  font-size: clamp(1.05rem, 2vw, 1.2rem);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.category-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.category-pill {
+  padding: 0.7rem 1.1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  color: var(--color-navy);
+  background: #fff;
+  font-weight: 600;
+}
+
+.why-learn {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.why-learn .eyebrow {
+  margin-bottom: var(--space-1);
+}
+
+.why-learn > p {
+  max-width: 34rem;
+  margin-bottom: 0;
+  color: var(--color-muted);
+  font-size: 1.1rem;
+}
