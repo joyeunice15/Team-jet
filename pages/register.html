@@ -4,21 +4,36 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <base href="../">
-  <title>Register | LearnSphere</title>
+  <title>Create account | LearnSphere</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/navbar.css">
   <link rel="stylesheet" href="css/auth.css">
   <link rel="stylesheet" href="css/responsive.css">
   <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/auth.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
   <div data-component="navbar"></div>
-  <main class="container page-content" id="main-content">
-    <h1>Create an account</h1>
-    <section class="page-placeholder" aria-label="Registration module placeholder">
-      <p>Account registration will be added by the user module team.</p>
-    </section>
+  <main class="auth-page" id="main-content">
+    <div class="auth-layout">
+      <aside class="auth-side"><a class="brand brand--footer" href="index.html"><span class="brand__mark" aria-hidden="true">L</span><span>LearnSphere</span></a>
+        <h2>Learn Without Limits</h2><ul><li>Expert-led courses in tech, business and more</li><li>Quizzes to track your progress</li><li>Free to join, learn at your own pace</li></ul></aside>
+      <section class="auth-panel" aria-labelledby="auth-title">
+        <h1 id="auth-title">Create your account</h1>
+        <p class="auth-sub">It is free and takes less than a minute.</p>
+        <form class="auth-form" data-auth-form="register" novalidate>
+          <p class="form-error" role="alert" data-form-error hidden></p>
+          <label class="field"><span>Full name</span><input name="name" type="text" autocomplete="name" required></label>
+          <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+          <label class="field"><span>Password (min. 8 characters)</span><span class="password-wrap"><input name="password" type="password" autocomplete="new-password" minlength="8" required><button type="button" data-toggle-password aria-label="Show password">Show</button></span></label>
+          <label class="field"><span>Confirm password</span><input name="confirm" type="password" autocomplete="new-password" required></label>
+          <label class="check"><input name="terms" type="checkbox" required> I agree to the terms of use</label>
+          <button class="button button--primary button--block" type="submit">Create account</button>
+        </form>
+        <p class="auth-switch">Already have an account? <a href="pages/login.html" data-keep-redirect>Log in</a></p>
+      </section>
+    </div>
   </main>
   <div data-component="footer"></div>
 </body>

@@ -11,20 +11,47 @@
   <link rel="stylesheet" href="css/home.css">
   <link rel="stylesheet" href="css/responsive.css">
   <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/home.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
   <div data-component="navbar"></div>
   <main id="main-content">
     <section class="hero">
-      <div class="container hero__content">
-        <p class="eyebrow">Learn something that moves you forward</p>
-        <h1>Learn Without Limits</h1>
-        <p class="hero__description">Build practical skills, explore new interests, and learn at your own pace with a community that helps you grow.</p>
-        <div class="hero__actions">
-          <a class="button button--primary" href="pages/courses.html">Explore Courses</a>
-          <a class="button button--secondary" href="pages/register.html">Get Started</a>
+      <div class="container hero__layout">
+        <div class="hero__content">
+          <p class="eyebrow">Learn something that moves you forward</p>
+          <h1>Learn Without Limits</h1>
+          <p class="hero__description">Build practical skills, explore new interests, and learn at your own pace with expert-led courses, hands-on quizzes and a community that helps you grow.</p>
+          <form class="hero-search" role="search" data-hero-search>
+            <label class="visually-hidden" for="hero-query">Search for a course</label>
+            <input id="hero-query" name="q" type="search" placeholder="What do you want to learn?" autocomplete="off">
+            <button class="button button--primary" type="submit">Search</button>
+          </form>
+          <div class="hero__actions">
+            <a class="button button--secondary" href="pages/register.html">Join for free</a>
+            <a class="text-link" href="pages/courses.html">Browse all courses &rarr;</a>
+          </div>
         </div>
+        <div class="hero__visual" aria-hidden="true">
+          <div class="visual-card visual-card--main">
+            <span class="visual-card__icon">🐍</span>
+            <strong>Python Programming Essentials</strong>
+            <div class="progress"><span style="width:68%"></span></div>
+            <small>68% complete &middot; Lesson 12 of 18</small>
+          </div>
+          <div class="visual-card visual-card--float">✅ Quiz passed: <strong>9 / 10</strong></div>
+          <div class="visual-card visual-card--float visual-card--alt">🏅 New certificate earned</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="LearnSphere at a glance">
+      <div class="container stats__grid">
+        <div><strong>120k+</strong><span>Active learners</span></div>
+        <div><strong data-course-count>8</strong><span>Expert-led courses</span></div>
+        <div><strong>4.7 ★</strong><span>Average course rating</span></div>
+        <div><strong>95%</strong><span>Say they gained new skills</span></div>
       </div>
     </section>
 
@@ -37,22 +64,8 @@
           </div>
           <a class="text-link" href="pages/courses.html">Explore all courses</a>
         </div>
-        <div class="card-grid">
-          <article class="card">
-            <span class="card__label">Coming soon</span>
-            <h3>Course spotlight</h3>
-            <p>A space for the team to highlight a course and what learners will take away.</p>
-          </article>
-          <article class="card">
-            <span class="card__label">Coming soon</span>
-            <h3>Learn a new skill</h3>
-            <p>Course information and instructor details will be added by the course team.</p>
-          </article>
-          <article class="card">
-            <span class="card__label">Coming soon</span>
-            <h3>Build your future</h3>
-            <p>Discover structured learning paths when the course module is ready.</p>
-          </article>
+        <div class="course-grid" data-featured-courses aria-live="polite">
+          <p>Loading courses&hellip;</p>
         </div>
       </div>
     </section>
@@ -65,22 +78,59 @@
             <h2 id="categories-heading">Popular categories</h2>
           </div>
         </div>
-        <div class="category-list">
-          <span class="category-pill">Technology</span>
-          <span class="category-pill">Business</span>
-          <span class="category-pill">Personal growth</span>
-          <span class="category-pill">Creative skills</span>
-        </div>
+        <div class="category-grid" data-categories></div>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="why-heading">
+    <section class="section" aria-labelledby="how-heading">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Simple by design</p>
+            <h2 id="how-heading">How LearnSphere works</h2>
+          </div>
+        </div>
+        <ol class="steps">
+          <li class="card"><span class="steps__number">1</span><h3>Pick a course</h3><p>Browse by category, level or rating and preview the full syllabus before you start.</p></li>
+          <li class="card"><span class="steps__number">2</span><h3>Learn at your pace</h3><p>Short lessons and projects that fit around your day. Pause and resume any time.</p></li>
+          <li class="card"><span class="steps__number">3</span><h3>Test and celebrate</h3><p>Take the course quiz to check your understanding and track your best score.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section--tint" aria-labelledby="why-heading">
       <div class="container why-learn">
         <div>
           <p class="eyebrow">Learning that fits your life</p>
           <h2 id="why-heading">Grow at your own pace</h2>
+          <p class="why-learn__lead">LearnSphere gives you flexible online learning with the structure to actually finish what you start.</p>
         </div>
-        <p>LearnSphere is a foundation for flexible online learning. Explore the platform as the team builds courses, learning tools, and student experiences.</p>
+        <ul class="feature-list">
+          <li><strong>Flexible schedule</strong><span>Learn on your phone or laptop, whenever you have time.</span></li>
+          <li><strong>Hands-on practice</strong><span>Projects and quizzes in every course, not just videos.</span></li>
+          <li><strong>Learn from experts</strong><span>Instructors with real industry experience.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="stories-heading">
+      <div class="container">
+        <div class="section-heading"><div><p class="eyebrow">Learner stories</p><h2 id="stories-heading">Learners like you, moving forward</h2></div></div>
+        <div class="card-grid">
+          <figure class="card quote"><blockquote>I went from zero coding to building my own portfolio site in six weeks.</blockquote><figcaption><strong>Ananya R.</strong> Web Development Foundations</figcaption></figure>
+          <figure class="card quote"><blockquote>The quizzes after each course showed me exactly what to revisit. Really helpful.</blockquote><figcaption><strong>Suresh K.</strong> Data Analytics Fundamentals</figcaption></figure>
+          <figure class="card quote"><blockquote>My presentations at work are calmer and clearer. I actually enjoy speaking now.</blockquote><figcaption><strong>Lakshmi P.</strong> Confident Public Speaking</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" aria-labelledby="cta-heading">
+      <div class="container cta__inner">
+        <div>
+          <h2 id="cta-heading">Start learning today</h2>
+          <p>Create a free account and join thousands of learners building new skills.</p>
+        </div>
+        <a class="button button--light" href="pages/register.html">Create free account</a>
       </div>
     </section>
   </main>

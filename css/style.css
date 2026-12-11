@@ -305,3 +305,139 @@ h2 {
 .footer-bottom p {
   margin: 0;
 }
+
+/* ---- Shared components added for the full site (course cards, badges, toast, forms) ---- */
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr));
+  gap: var(--space-3);
+}
+
+.course-card {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  transition: box-shadow 160ms ease, transform 160ms ease;
+}
+
+.course-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card);
+}
+
+.course-card__link {
+  display: block;
+  height: 100%;
+  color: inherit;
+}
+
+.course-card__thumb {
+  position: relative;
+  display: grid;
+  height: 8.5rem;
+  place-items: center;
+  background: linear-gradient(135deg, hsl(var(--hue) 78% 58%), hsl(calc(var(--hue) + 40) 70% 38%));
+  font-size: 3.2rem;
+}
+
+.badge {
+  position: absolute;
+  top: 0.7rem;
+  left: 0.7rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-pill);
+  color: var(--color-navy);
+  background: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.course-card__body {
+  padding: var(--space-2) var(--space-3) var(--space-3);
+}
+
+.course-card__body p {
+  margin: 0;
+}
+
+.course-card__category {
+  color: var(--color-primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.course-card h3 {
+  margin: 0.3rem 0;
+  font-size: 1.08rem;
+}
+
+.course-card__instructor,
+.course-card__meta {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.course-card__rating {
+  margin-top: 0.4rem !important;
+  color: #92400e;
+  font-size: 0.9rem;
+}
+
+.course-card__rating span {
+  color: var(--color-muted);
+}
+
+.course-card__meta {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.6rem !important;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.course-card__meta strong {
+  color: var(--color-navy);
+}
+
+.course-card__meta .is-free {
+  color: #067647;
+}
+
+.button--small {
+  min-height: 2.4rem;
+  padding: 0.4rem 1rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.toast {
+  position: fixed;
+  z-index: 20;
+  bottom: 1.5rem;
+  left: 50%;
+  padding: 0.75rem 1.25rem;
+  transform: translate(-50%, 200%);
+  border-radius: var(--radius-sm);
+  color: #fff;
+  background: var(--color-navy);
+  transition: transform 220ms ease;
+}
+
+.toast.is-visible {
+  transform: translate(-50%, 0);
+}
+
+.empty-state {
+  padding: var(--space-5) var(--space-3);
+  border: 1px dashed #b8c5d9;
+  border-radius: var(--radius-md);
+  text-align: center;
+  background: var(--color-surface-soft);
+}
+
+.empty-state p {
+  color: var(--color-muted);
+}

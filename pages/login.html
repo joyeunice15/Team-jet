@@ -10,15 +10,27 @@
   <link rel="stylesheet" href="css/auth.css">
   <link rel="stylesheet" href="css/responsive.css">
   <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/auth.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
   <div data-component="navbar"></div>
-  <main class="container page-content" id="main-content">
-    <h1>Login</h1>
-    <section class="page-placeholder" aria-label="Login module placeholder">
-      <p>Account sign-in will be added by the user module team.</p>
-    </section>
+  <main class="auth-page" id="main-content">
+    <div class="auth-layout">
+      <aside class="auth-side"><a class="brand brand--footer" href="index.html"><span class="brand__mark" aria-hidden="true">L</span><span>LearnSphere</span></a>
+        <h2>Learn Without Limits</h2><ul><li>Expert-led courses in tech, business and more</li><li>Quizzes to track your progress</li><li>Free to join, learn at your own pace</li></ul></aside>
+      <section class="auth-panel" aria-labelledby="auth-title">
+        <h1 id="auth-title">Welcome back</h1>
+        <p class="auth-sub">Log in to continue learning.</p>
+        <form class="auth-form" data-auth-form="login" novalidate>
+          <p class="form-error" role="alert" data-form-error hidden></p>
+          <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+          <label class="field"><span>Password</span><span class="password-wrap"><input name="password" type="password" autocomplete="current-password" required><button type="button" data-toggle-password aria-label="Show password">Show</button></span></label>
+          <button class="button button--primary button--block" type="submit">Log in</button>
+        </form>
+        <p class="auth-switch">New to LearnSphere? <a href="pages/register.html" data-keep-redirect>Create an account</a></p>
+      </section>
+    </div>
   </main>
   <div data-component="footer"></div>
 </body>

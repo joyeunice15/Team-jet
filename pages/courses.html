@@ -10,15 +10,27 @@
   <link rel="stylesheet" href="css/courses.css">
   <link rel="stylesheet" href="css/responsive.css">
   <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/courses.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
   <div data-component="navbar"></div>
   <main class="container page-content" id="main-content">
     <h1>Explore Courses</h1>
-    <section class="page-placeholder" aria-label="Course module placeholder">
-      <p>Course listings will be added by the course module team.</p>
-    </section>
+    <p class="page-lead">Find the right course for your next step. Filter by category and level, or search by topic.</p>
+    <form class="toolbar" data-toolbar role="search" aria-label="Filter courses">
+      <label class="field field--grow"><span>Search</span><input type="search" name="q" placeholder="e.g. Python, design, marketing"></label>
+      <label class="field"><span>Category</span><select name="category"><option value="">All categories</option></select></label>
+      <label class="field"><span>Level</span><select name="level"><option value="">All levels</option><option>Beginner</option><option>Intermediate</option></select></label>
+      <label class="field"><span>Sort by</span><select name="sort"><option value="popular">Most popular</option><option value="rating">Highest rated</option><option value="price-asc">Price: low to high</option><option value="duration">Shortest first</option></select></label>
+    </form>
+    <p class="result-count" data-result-count aria-live="polite"></p>
+    <div class="course-grid" data-course-grid></div>
+    <div class="empty-state" data-empty hidden>
+      <h2>No courses found</h2>
+      <p>Try a different search or clear your filters.</p>
+      <button class="button button--primary button--small" type="button" data-reset>Clear filters</button>
+    </div>
   </main>
   <div data-component="footer"></div>
 </body>

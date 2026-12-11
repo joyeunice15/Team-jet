@@ -1,4 +1,25 @@
-// Adds accessible mobile-menu behavior and marks the current navigation link.
+// Adds accessible mobile-menu behavior, shows signed-in state and marks the current navigation link.
+import { getSession, clearSession } from "./storage.js";
+
+function renderAccountLink(navigation) {
+  const loginLink = navigation.querySelector(".site-nav__login");
+  const session = getSession();
+  if (!loginLink || !session) {
+    return;
+  }
+  loginLink.textContent = `Hi, ${session.name.split(" ")[0]}`;
+  loginLink.setAttribute("href", "pages/profile.html");
+  const logout = document.createElement("button");
+  logout.type = "button";
+  logout.className = "site-nav__logout";
+  logout.textContent = "Log out";
+  logout.addEventListener("click", () => {
+    clearSession();
+    window.location.href = new URL("index.html", document.baseURI).href;
+  });
+  loginLink.after(logout);
+}
+
 export function initializeNavigation() {
   const toggle = document.querySelector("[data-nav-toggle]");
   const navigation = document.querySelector("[data-primary-navigation]");
@@ -6,6 +27,8 @@ export function initializeNavigation() {
   if (!toggle || !navigation) {
     return;
   }
+
+  renderAccountLink(navigation);
 
   const closeMenu = () => {
     toggle.setAttribute("aria-expanded", "false");

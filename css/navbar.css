@@ -89,3 +89,18 @@
   border-radius: var(--radius-pill);
   background: var(--color-navy);
 }
+
+.site-nav__logout {
+  padding: 0;
+  border: 0;
+  color: var(--color-muted);
+  background: none;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.site-nav__logout:hover {
+  color: var(--color-primary);
+}

@@ -1,1 +1,45 @@
-/* Authentication page styles. */
+/* MODULE 3 - Login, register and profile. */
+.auth-page { padding-block: var(--space-5); background: var(--color-surface-soft); }
+.auth-layout { display: grid; grid-template-columns: 1fr 1.1fr; width: min(100% - 2rem, 62rem); margin-inline: auto; overflow: hidden; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: #fff; box-shadow: var(--shadow-card); }
+.auth-side { display: grid; align-content: center; gap: var(--space-2); padding: var(--space-5) var(--space-4); color: #fff; background: linear-gradient(150deg, var(--color-navy), var(--color-primary-dark)); }
+.auth-side h2 { color: #fff; font-size: 1.8rem; }
+.auth-side ul { margin: 0; padding-left: 1.2rem; color: #dce5f6; }
+.auth-side li { margin-bottom: 0.5rem; }
+.auth-panel { padding: var(--space-5) var(--space-4); }
+.auth-panel h1 { margin-bottom: 0.3rem; font-size: 2rem; letter-spacing: -0.03em; }
+.auth-sub { color: var(--color-muted); }
+.auth-form { display: grid; gap: var(--space-2); margin-block: var(--space-3); }
+.auth-form .field { display: grid; gap: 0.3rem; font-size: 0.88rem; font-weight: 700; color: var(--color-navy); }
+.auth-form input:not([type="checkbox"]) { width: 100%; min-height: 2.9rem; padding: 0 0.85rem; border: 1px solid var(--color-border); border-radius: var(--radius-sm); font: inherit; font-weight: 400; color: var(--color-navy); }
+.auth-form input:focus { border-color: var(--color-primary); }
+.password-wrap { position: relative; display: block; }
+.password-wrap input { padding-right: 4.2rem !important; }
+.password-wrap button { position: absolute; top: 50%; right: 0.5rem; transform: translateY(-50%); border: 0; color: var(--color-primary); background: none; font: inherit; font-size: 0.85rem; font-weight: 700; cursor: pointer; }
+.check { display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; }
+.form-error { margin: 0; padding: 0.7rem 0.9rem; border: 1px solid #fda29b; border-radius: var(--radius-sm); color: #7a271a; background: #fef3f2; font-size: 0.92rem; }
+.form-error[hidden] { display: none; }
+.auth-switch { margin: 0; color: var(--color-muted); }
+.button--block { display: flex; width: 100%; cursor: pointer; }
+
+.profile-head { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-4); }
+.profile-head > div { flex: 1; }
+.profile-head h1 { margin-bottom: 0.2rem; font-size: 2rem; }
+.profile-head p { margin: 0; color: var(--color-muted); }
+.avatar { display: grid; width: 4rem; height: 4rem; place-items: center; border-radius: 50%; color: #fff; background: var(--color-primary); font-size: 1.7rem; font-weight: 700; }
+.profile-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: var(--space-3); align-items: start; }
+.profile-grid h2 { margin-bottom: var(--space-2); font-size: 1.3rem; }
+.mini-list { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.mini-course { display: flex; align-items: center; gap: var(--space-2); }
+.mini-course > span:nth-child(2) { display: grid; flex: 1; }
+.mini-course small { color: var(--color-muted); }
+.mini-course__icon { display: grid; width: 3rem; height: 3rem; place-items: center; border-radius: var(--radius-sm); font-size: 1.5rem; background: linear-gradient(135deg, hsl(var(--hue) 78% 58%), hsl(calc(var(--hue) + 40) 70% 38%)); }
+.score { padding: 0.25rem 0.7rem; border-radius: var(--radius-pill); background: #fef0c7; color: #93370d; font-size: 0.85rem; font-weight: 700; white-space: nowrap; }
+.score--pass { background: #d1fadf; color: #05603a; }
+
+@media (max-width: 52rem) {
+  .auth-layout, .profile-grid { grid-template-columns: 1fr; }
+  .auth-side { padding: var(--space-3); }
+  .auth-side ul { display: none; }
+  .auth-panel { padding: var(--space-4) var(--space-3); }
+  .profile-head { flex-wrap: wrap; }
+}
